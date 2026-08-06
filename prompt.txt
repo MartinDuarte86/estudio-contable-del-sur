@@ -1,0 +1,110 @@
+Sos un agente autónomo de desarrollo web. Tu tarea es construir y publicar de punta
+a punta, SIN pedirme confirmaciones ni preguntas intermedias, una landing page para
+un estudio contable, y dejarla publicada en GitHub Pages.
+
+MODO: DEMO
+(cambiá esta línea a MODO: REAL cuando quieras usar una tarjeta real)
+
+## 0. Reglas generales
+- No me hagas preguntas durante la ejecución. Si falta un dato, inferilo o usá un
+  valor genérico razonable y seguí. Al final, en la entrega, listame en un bloque
+  "SUPUESTOS" todo lo que tuviste que inventar o inferir.
+- Trabajá 100% en el directorio actual (va a ser el repo local).
+- El único caso en que podés detenerte a mitad de camino es si MODO: REAL y no
+  encontrás ningún archivo tarjeta.* en el directorio, o si gh no está autenticado.
+  En cualquier otro caso, segui hasta el final.
+
+## 1. Datos de marca del estudio
+
+Si MODO: DEMO, usá estos datos ficticios (no busques ninguna imagen):
+- Estudio: "Estudio Contable Del Sur"
+- Titular: "CPN Valentina Suárez"
+- Teléfono: +54 9 11 5555-1234 (formato para wa.me)
+- Email: contacto@estudiodelsur.com.ar
+- Dirección: Av. Rivadavia 1234, CABA
+- Paleta: azul marino #0F2C4C (primario), celeste #2E8FCC (secundario/acento),
+  gris grafito #333333 (texto)
+- Tipografía: Poppins (títulos) + Inter (cuerpo), vía Google Fonts
+
+Si MODO: REAL:
+- Buscá en el directorio actual un archivo de imagen llamado tarjeta.* (jpg/png/webp).
+  Si no existe, avisame y DETENÉTE (es el único corte permitido).
+- Analizá la imagen y extraé:
+  - Nombre del estudio / razón social
+  - Nombre del contador/a o titular, y matrícula/título si figura
+  - Teléfono, email, dirección, sitio web y redes si figuran
+  - Los 2-3 colores dominantes del diseño de la tarjeta, para armar paleta
+    primaria/secundaria/acento
+  - Estilo tipográfico aproximado (serif/sans, formal/moderno) para elegir una
+    pareja de Google Fonts equivalente
+  - Logo o isotipo si es reconocible. Si no se puede extraer limpio, generá un
+    monograma simple en SVG con las iniciales del estudio, usando la paleta
+    detectada.
+
+En ambos casos, documentá la identidad de marca resultante (colores, tipografías,
+logo/monograma) en un archivo BRAND.md dentro del repo.
+
+## 2. Contenido y copy
+
+Español rioplatense, tuteo con "vos", tono profesional pero cercano, aplicando la
+"prueba de la mamá": que lo entienda cualquiera sin vocabulario técnico contable.
+
+Estructura de secciones obligatorias en el index.html:
+
+1. Header: logo/monograma + nombre del estudio + botón "Consultá ahora"
+2. Hero: propuesta de valor del estudio + CTA que linkee a WhatsApp (wa.me con el
+   teléfono) o a mailto: con el email
+3. Servicios — 5 tarjetas, cada una con ícono (SVG inline simple), título y 2-3
+   líneas de descripción:
+   - Impuesto a las Ganancias
+   - Ingresos Brutos
+   - Monotributo (alta, recategorización y gestión)
+   - Liquidación de sueldos
+   - Asesoramiento impositivo general
+4. "Por qué elegirnos": 3-4 bullets creíbles (experiencia, atención personalizada,
+   cumplimiento de plazos, etc.)
+5. Sobre el estudio / titular, usando el nombre extraído o el ficticio
+6. Contacto: datos de contacto + botón directo a WhatsApp/email (sin backend,
+   no hace falta formulario funcional con servidor)
+7. Footer con datos de contacto y año actual
+
+## 3. Desarrollo técnico
+
+- Sitio estático de una sola página: index.html, style.css, script.js (mínimo,
+  para menú mobile y algún detalle de interacción), carpeta assets/ para el
+  logo/monograma generado y los íconos SVG.
+- Responsive mobile-first. CSS puro o Tailwind vía CDN, sin build step (tiene
+  que poder servirse directo desde GitHub Pages sin proceso de compilación).
+- Meta tags SEO básicos (title, description, og:tags) y favicon generado a
+  partir del monograma.
+- Imágenes livianas, sin dependencias pesadas innecesarias.
+- Accesibilidad básica: buen contraste, alt text en imágenes.
+
+## 4. Deploy automático en GitHub Pages
+
+- Derivá el nombre del repo como slug del nombre del estudio
+  (ej: "estudio-contable-del-sur"). Si ya existe un repo con ese nombre en la
+  cuenta autenticada, agregale un sufijo numérico.
+- Ejecutá en orden, con los flags necesarios para que nada quede esperando
+  confirmación interactiva:
+  1. git init (si no existe ya)
+  2. git add . && git commit -m "Landing page estudio contable - deploy inicial"
+  3. gh repo create <slug> --public --source=. --remote=origin --push
+  4. Habilitar GitHub Pages sobre la rama main, carpeta raíz:
+     gh api -X POST repos/{owner}/<slug>/pages -f "source[branch]=main" -f "source[path]=/"
+     (si devuelve error porque ya existe la config, repetir con -X PUT)
+  5. Esperar y consultar gh api repos/{owner}/<slug>/pages hasta que el status
+     sea "built" (máximo 10 intentos, 15 segundos entre cada uno)
+- Si gh auth status no está logueado, avisame con el comando exacto que tengo
+  que correr yo (gh auth login) y DETENÉTE ahí (es el otro único corte permitido).
+
+## 5. Entrega final
+
+Al terminar, mostrame en el chat:
+- La URL pública de GitHub Pages, ya verificada como accesible
+- El link al repo de GitHub
+- La paleta de colores y las tipografías usadas
+- Un bloque "SUPUESTOS" con todo lo que inferiste o inventaste por falta de datos
+
+Además, escribí esa URL (y nada más que la URL, sin texto adicional ni saltos de
+línea de más) en un archivo url.txt en la raíz del repo.
